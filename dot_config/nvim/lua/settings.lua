@@ -20,6 +20,9 @@ vim.diagnostic.config({
 -- prevents annoying "stutter" as signs come and go
 wo.signcolumn = 'yes:1'
 
+-- wait 300ms for key sequences
+vim.o.timeoutlen = 300
+
 -- various tab related settings
 o.expandtab = true
 o.tabstop = 2
