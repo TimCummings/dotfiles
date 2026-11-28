@@ -54,6 +54,31 @@ function M.setup()
     }
   })
 
+  require('render-markdown').setup({
+    bullet = {
+      highlight = 'FloatBorder',
+      icons = { '•', '-', '∘' },
+    },
+    code = {
+      conceal_delimiters = false,
+      highlight_language = 'Comment',
+    },
+    dash = {
+      highlight = 'FloatBorder',
+    },
+    heading = {
+      border = false,
+      icons = { '◆ ', '◇ ', '● ', '◯ ', '▶ ', '▷ ' },
+      right_pad = 2,
+      width = { 'full', 'full', 'block' },
+    },
+    pipe_table = {
+      head = 'FloatBorder',
+      row = 'FloatBorder',
+    },
+    sign = { enabled = false },
+  })
+
   require('trouble').setup({ auto_close = true })
 
   require('tokyonight').setup({ styles = { floats = 'normal' } })
