@@ -79,6 +79,18 @@ function M.setup()
     sign = { enabled = false },
   })
 
+  local telescope = require('telescope')
+  telescope.setup({
+    defaults = {
+      layout_config = {
+        horizontal = { prompt_position = 'top' },
+      },
+      sorting_strategy = 'ascending',
+    },
+  })
+  telescope.load_extension('fzf')
+  telescope.load_extension('notify')
+
   require('trouble').setup({ auto_close = true })
 
   require('tokyonight').setup({ styles = { floats = 'normal' } })

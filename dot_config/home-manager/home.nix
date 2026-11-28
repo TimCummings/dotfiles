@@ -5,6 +5,8 @@
   home.stateVersion = "26.05";
   home.username = "tjc";
 
+  programs.fd.enable = true;
+
   programs.home-manager.enable = true;
 
   programs.neovim = {
@@ -42,7 +44,10 @@
         yaml
       ]))
       nvim-web-devicons
+      plenary-nvim
       render-markdown-nvim
+      telescope-nvim
+      telescope-fzf-native-nvim
       tokyonight-nvim
       trouble-nvim
       vim-repeat
@@ -51,4 +56,6 @@
       which-key-nvim
     ];
   };
+
+  programs.ripgrep.enable = true;
 }
