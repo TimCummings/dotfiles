@@ -16,6 +16,7 @@
     plugins = with pkgs.vimPlugins; [
       gitsigns-nvim
       goyo-vim
+      heirline-nvim
       incline-nvim
       limelight-vim
       mini-bracketed

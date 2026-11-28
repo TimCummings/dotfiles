@@ -54,6 +54,8 @@ function M.setup()
     }
   })
 
+  require('plugins.statusline').setup()
+
   require('render-markdown').setup({
     bullet = {
       highlight = 'FloatBorder',
