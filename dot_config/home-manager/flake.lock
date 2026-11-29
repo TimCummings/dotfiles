@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "buffer-manager-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1760022556,
+        "narHash": "sha256-mYnuqTfJZXxoTt99b5rEB8HRKQ/El+cdoHsuSkZsnU4=",
+        "owner": "j-morano",
+        "repo": "buffer_manager.nvim",
+        "rev": "a39ab3851a5487ac39cac4be43715b69349b8df7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "j-morano",
+        "repo": "buffer_manager.nvim",
+        "rev": "a39ab3851a5487ac39cac4be43715b69349b8df7",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -37,10 +54,29 @@
         "type": "github"
       }
     },
+    "nnn-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1744982473,
+        "narHash": "sha256-KRPYHQnKtkd55VOB3ji8U6Chfv2JklQ862KwCUxHp/k=",
+        "owner": "luukvbaal",
+        "repo": "nnn.nvim",
+        "rev": "efe690293eee87558f034a83ed96157e52639cdb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "luukvbaal",
+        "repo": "nnn.nvim",
+        "rev": "efe690293eee87558f034a83ed96157e52639cdb",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "buffer-manager-nvim": "buffer-manager-nvim",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nnn-nvim": "nnn-nvim"
       }
     }
   },

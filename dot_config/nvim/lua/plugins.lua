@@ -1,6 +1,17 @@
 local M = {}
 
 function M.setup()
+  require('buffer_manager').setup({
+    height = 0.5,
+    select_menu_item_commands = {
+      c = { key = '<C-c>', command = 'bd' },
+      t = { key = '<C-t>', command = 'tabe' },
+      v = { key = '<C-x>', command = 'split' },
+      h = { key = '<C-v>', command = 'vsplit' },
+    },
+    width = 0.8,
+  })
+
   require('colorizer').setup({
     user_default_options = {
       mode = 'virtualtext',
@@ -83,6 +94,36 @@ function M.setup()
   })
 
   require('mini.bracketed').setup()
+
+  local nnn = require('nnn')
+  local builtin = nnn.builtin
+  nnn.setup({
+    auto_close = false,
+    auto_open = {
+      empty = true,
+      setup = nil,
+      tabpage = nil,
+    },
+    explorer = {
+      cmd = 'nnn -oR',
+      fullscreen = false,
+    },
+    mappings = {
+      { '<C-t>', builtin.open_in_tab },       -- open file(s) in tab
+      { '<C-x>', builtin.open_in_split },     -- open file(s) in split
+      { '<C-v>', builtin.open_in_vsplit },    -- open file(s) in vertical split
+      -- { '<C-p>', builtin.open_in_preview },   -- open file in preview split keeping nnn focused
+      { '<C-y>', builtin.copy_to_clipboard }, -- copy file(s) to clipboard
+      -- { '<C-w>', builtin.cd_to_path },        -- cd to file directory
+      -- { '<C-e>', builtin.populate_cmdline },  -- populate cmdline (:) with file(s)
+    },
+    quitcd = 'cd',
+    picker = {
+      cmd = 'nnn -oR',
+      fullscreen = false,
+    },
+    replace_netrw = 'picker',
+  })
 
   require('notify').setup({
     background_colour = '#2e3440',
