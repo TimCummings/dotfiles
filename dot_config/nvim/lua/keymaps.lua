@@ -70,13 +70,6 @@ wk.add({
   { '<Leader>F', '<cmd>NnnPicker %:p:h<CR>', desc = 'Sibling Files' },
 })
 
--- Smart Splits
-local modes = { 'i', 'n', 't', 'v' }
-vim.keymap.set(modes, '<M-k>', require('smart-splits').move_cursor_up, { desc = 'Smart Splits Up' })
-vim.keymap.set(modes, '<M-l>', require('smart-splits').move_cursor_right, { desc = 'Smart Splits Right' })
-vim.keymap.set(modes, '<M-j>', require('smart-splits').move_cursor_down, { desc = 'Smart Splits Down' })
-vim.keymap.set(modes, '<M-h>', require('smart-splits').move_cursor_left, { desc = 'Smart Splits Left' })
-
 -- Telescope
 wk.add({
   { '<Leader>f', '<cmd>Telescope find_files<CR>', desc = 'find Files' },
