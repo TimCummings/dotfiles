@@ -130,20 +130,34 @@ function M.setup()
     stages = 'slide',
   })
 
-  require('nvim-treesitter.configs').setup({
-    highlight = { enable = true },
-    incremental_selection = {
-      enable = true,
-      keymaps = {
-        init_selection = '<A-o>',
-        node_decremental = '<A-i>',
-        node_incremental = '<A-o>',
-        scope_incremental = '<A-O>',
-      },
-    },
-    indent = {
-      enable = true,
-    }
+  local treesitter_filetypes = {
+    'bash',
+    'css',
+    'dockerfile',
+    'elixir',
+    'go',
+    'graphql',
+    'help',
+    'html',
+    'javascript',
+    'json',
+    'lua',
+    'markdown',
+    'nix',
+    'ruby',
+    'rust',
+    'scss',
+    'typescript',
+    'vim',
+    'yaml',
+  }
+  vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('treesitter-highlighting', { clear = true }),
+    pattern = treesitter_filetypes,
+    callback = function(args)
+      vim.treesitter.start(args.buf)
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end,
   })
 
   require('plugins.statusline').setup()
