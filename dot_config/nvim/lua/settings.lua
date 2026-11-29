@@ -16,6 +16,8 @@ vim.diagnostic.config({
   },
 })
 
+o.termguicolors = true
+
 -- always show sign column, even if empty
 -- prevents annoying "stutter" as signs come and go
 wo.signcolumn = 'yes:1'
