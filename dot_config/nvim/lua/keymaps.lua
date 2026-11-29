@@ -94,3 +94,6 @@ wk.add({
 
 -- Trouble
 vim.keymap.set('n', '<Leader>q', '<cmd>Trouble diagnostics toggle filter.buf=0<CR>', { desc = 'Trouble' })
+
+-- Vim Table Mode
+wk.add({ { '<Leader>vtm', '<cmd>TableModeToggle<CR>', desc = 'Toggle Vim Table Mode' } })
