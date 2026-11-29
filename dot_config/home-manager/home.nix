@@ -9,18 +9,31 @@
 
   programs.home-manager.enable = true;
 
+  home.packages = [
+    pkgs.lua-language-server
+    pkgs.ruby-lsp
+  ];
+
   programs.neovim = {
     enable = true;
     sideloadInitLua = true;
 
     plugins = with pkgs.vimPlugins; [
+      cmp-cmdline
+      cmp-buffer
+      cmp-nvim-lsp
+      cmp-nvim-lua
+      cmp-path
       gitsigns-nvim
       goyo-vim
       heirline-nvim
       incline-nvim
       limelight-vim
+      luasnip
       mini-bracketed
       nvim-colorizer-lua
+      nvim-cmp
+      nvim-lspconfig
       nvim-notify
       (nvim-treesitter.withPlugins (p: with p; [
         bash

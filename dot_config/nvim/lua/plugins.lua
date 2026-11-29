@@ -9,6 +9,57 @@ function M.setup()
     },
   })
 
+  local cmp = require('cmp')
+  local luasnip = require('luasnip')
+
+  cmp.setup({
+    snippet = {
+      expand = function(args)
+        luasnip.lsp_expand(args.body)
+      end,
+    },
+    mapping = {
+      ['<C-p>'] = cmp.mapping.select_prev_item(),
+      ['<C-n>'] = cmp.mapping.select_next_item(),
+      ['<C-d>'] = cmp.mapping.scroll_docs(-4),
+      ['<C-f>'] = cmp.mapping.scroll_docs(4),
+      ['<C-Space>'] = cmp.mapping.complete(),
+      ['<C-e>'] = cmp.mapping.close(),
+      ['<Tab>'] = function(fallback)
+        if cmp.visible() then
+          cmp.select_next_item()
+        elseif luasnip.expand_or_jumpable() then
+          luasnip.expand_or_jump()
+        else
+          fallback()
+        end
+      end,
+      ['<S-Tab>'] = function(fallback)
+        if cmp.visible() then
+          cmp.select_prev_item()
+        elseif luasnip.jumpable(-1) then
+          luasnip.jump(-1)
+        else
+          fallback()
+        end
+      end,
+    },
+    sources = cmp.config.sources({
+      { name = 'nvim_lsp' },
+      { name = 'luasnip' },
+    }, {
+      { name = 'buffer' },
+      { name = 'nvim_lua' },
+    }),
+    window = {
+      documentation = cmp.config.window.bordered({
+        border = 'none',
+        side_padding = 4,
+        winhighlight = 'Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:CursorLine,Search:None',
+      }),
+    },
+  })
+
   require('incline').setup({
     highlight = {
       groups = {
@@ -98,7 +149,56 @@ function M.setup()
   require('tokyonight').setup({ styles = { floats = 'normal' } })
   vim.cmd.colorscheme('tokyonight')
 
-  require('which-key').setup()
+  local wk = require('which-key')
+  wk.setup()
+  local on_attach = function(_, bufnr)
+    wk.add({
+      { '<C-k>', vim.lsp.buf.signature_help, buffer = bufnr, mode = 'i', desc = 'signature help' },
+      { '<Leader>ca', vim.lsp.buf.code_action, buffer = bufnr, desc = 'LSP code actions' },
+      { '<Leader>rn', vim.lsp.buf.rename, buffer = bufnr, desc = 'LSP rename' },
+      { 'gd', vim.lsp.buf.definition, buffer = bufnr, desc = 'go to definition' },
+      { 'gD', vim.lsp.buf.declaration, buffer = bufnr, desc = 'go to declaration' },
+      { 'gi', vim.lsp.buf.implementation, buffer = bufnr, desc = 'implementations' },
+      { 'gr', '<cmd>Trouble lsp toggle<cr>', buffer = bufnr, desc = 'references' },
+      { 'K', vim.lsp.buf.hover, buffer = bufnr, desc = 'hover' },
+    })
+  end
+
+  local capabilities = vim.lsp.protocol.make_client_capabilities()
+  capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
+
+  local open_floating_preview = vim.lsp.util.open_floating_preview
+  function vim.lsp.util.open_floating_preview(contents, syntax, opts, ...)
+    opts = opts or {}
+    opts.border = 'rounded'
+    return open_floating_preview(contents, syntax, opts, ...)
+  end
+
+  vim.lsp.config('*', {
+    capabilities = capabilities,
+    on_attach = on_attach,
+  })
+
+  vim.lsp.config('lua_ls', {
+    settings = {
+      Lua = {
+        diagnostics = { globals = { 'vim' } },
+      },
+    },
+  })
+
+  vim.lsp.config('ruby_lsp', {
+    init_options = {
+      addonSettings = {
+        ['Ruby LSP Rails'] = {
+          enablePendingMigrationsPrompt = false,
+        },
+      },
+    },
+  })
+
+  vim.lsp.enable({ 'lua_ls', 'ruby_lsp' })
+  vim.o.completeopt = 'menu,menuone,noselect'
 end
 
 return M
