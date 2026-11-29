@@ -35,7 +35,6 @@ in
 
     plugins = with pkgs.vimPlugins; [
       bufferManagerNvim
-      cmp-cmdline
       cmp-buffer
       cmp-nvim-lsp
       cmp-nvim-lua
