@@ -55,3 +55,14 @@ Write in a simplified form of ASD-STE100 (Simplified Technical English). This is
 - Use lists for steps and for three or more parallel items.
 
 Other writing, including chat replies, should lean on the same rules. You can relax them for some personality, but clarity comes first. In chat, lead with the answer and cut what doesn't help the task.
+
+## Ruby RSpec
+
+Prefer idiomatic RSpec over imperative mutations:
+
+- Prefer `let` for records and other named test data. Use `let!` when a record must exist before the action and `let` would create it too late or leave it uncreated.
+- Use `context` blocks to name conditions that change the expected behavior. Define or override the relevant inputs in each context.
+- Create records in the state the example needs. Avoid creating and then updating records in `before` or `it` just to establish that state.
+- Use `before` for setup actions such as signing in. Keep the action under test in the example, including record creation or updates when they are the behavior under test.
+
+Ignore this guidance if doing so improves correctness, clarity, or conciseness.
