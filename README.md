@@ -3,7 +3,29 @@
 
 ## Overview
 
-Dotfiles are managed by [chezmoi](https://www.chezmoi.io/).
+This repository is migrating from [chezmoi](https://www.chezmoi.io/) to
+[Home Manager](https://github.com/nix-community/home-manager). Home Manager
+currently manages packages and Neovim plugins. Chezmoi still manages dotfiles.
+
+## Repository location
+
+Clone this repository to `~/.config/home-manager`:
+
+```bash
+git clone https://github.com/TimCummings/dotfiles.git ~/.config/home-manager
+```
+
+Home Manager uses the `flake.nix` in that directory by default. After you install
+Nix and Home Manager, build and activate the configuration with:
+
+```bash
+home-manager switch
+```
+
+## Existing chezmoi setup
+
+The instructions below describe the existing chezmoi setup. They will change as
+the remaining dotfiles migrate to Home Manager.
 
 ## Dependencies
 

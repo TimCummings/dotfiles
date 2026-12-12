@@ -1,4 +1,8 @@
 README*
+flake.lock
+flake.nix
+home.nix
+neovim.nix
 id_ecdsa
 id_ecdsa.pub
 id_ed25519
