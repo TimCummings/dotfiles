@@ -15,6 +15,10 @@ let
   };
 in
 {
+  xdg.configFile."nvim/after".source = ./config/nvim/after;
+  xdg.configFile."nvim/init.lua".source = ./config/nvim/init.lua;
+  xdg.configFile."nvim/lua".source = ./config/nvim/lua;
+
   programs.neovim = {
     enable = true;
     sideloadInitLua = true;

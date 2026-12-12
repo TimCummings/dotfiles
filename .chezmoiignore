@@ -1,4 +1,5 @@
 README*
+config
 flake.lock
 flake.nix
 home.nix
