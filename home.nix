@@ -1,9 +1,7 @@
 { pkgs, ... }:
 
 {
-  home.homeDirectory = "/home/tjc";
   home.stateVersion = "26.05";
-  home.username = "tjc";
 
   xdg.configFile."ghostty" = {
     source = ./config/ghostty;
@@ -17,7 +15,7 @@
     pkgs.direnv
     pkgs.fd
     pkgs.fzf
-    pkgs.ghostty
+    (if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty)
     pkgs.jq
     pkgs.k9s
     pkgs.lazygit

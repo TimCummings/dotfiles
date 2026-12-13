@@ -21,10 +21,30 @@
   };
 
   outputs = inputs@{ home-manager, nixpkgs, ... }: {
-    homeConfigurations."tjc@cc-cachyos" = home-manager.lib.homeManagerConfiguration {
+    # Linux
+    homeConfigurations.tjc = home-manager.lib.homeManagerConfiguration {
       extraSpecialArgs = { inherit inputs; };
-      modules = [ ./home.nix ];
+      modules = [
+        ./home.nix
+        {
+          home.homeDirectory = "/home/tjc";
+          home.username = "tjc";
+        }
+      ];
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    };
+
+    # MacOS
+    homeConfigurations."timothycummings@Chriss-MacBook-Pro.local" = home-manager.lib.homeManagerConfiguration {
+      extraSpecialArgs = { inherit inputs; };
+      modules = [
+        ./home.nix
+        {
+          home.homeDirectory = "/Users/timothycummings";
+          home.username = "timothycummings";
+        }
+      ];
+      pkgs = nixpkgs.legacyPackages.aarch64-darwin;
     };
   };
 }
