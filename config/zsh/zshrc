@@ -24,23 +24,16 @@ fi
 autoload -U select-word-style
 select-word-style bash
 
-# aliases
-{{- range $key, $value := .abbreviations }}
-alias {{ $key }}={{ $value | squote }}
-{{- end }}
-
 alias l='ls -al --color'
 if [[ $OSTYPE == "darwin"* ]]; then
   # MacOS
   alias ls='ls -G'
 fi
 
-alias nnn={{or (and (eq .chezmoi.os "darwin") "'nnn -eoR'") "'nnn-nerd-static -eoR'"}}
+alias nnn='nnn -eoR'
 
 # setup autocomplete
 zmodload zsh/complist
-autoload -Uz compinit
-compinit
 
 # highlight completion selection
 zstyle ':completion:*' menu select
@@ -74,11 +67,7 @@ function n {
 
   # The backslash allows one to alias n to nnn if desired without making an
   # infinitely recursive alias
-  {{- if eq .chezmoi.os "darwin" }}
   \nnn -eoR "$@"
-  {{- else }}
-  \nnn-nerd-static -eoR "$@"
-  {{- end }}
 
   if [ -f "$NNN_TMPFILE" ]; then
     . "$NNN_TMPFILE"
@@ -86,22 +75,10 @@ function n {
   fi
 }
 
-# fzf autocomplete & keybindings
-[ -f "${XDG_CONFIG_HOME}"/fzf/fzf.zsh ] && source "${XDG_CONFIG_HOME}"/fzf/fzf.zsh
-
 # Homebrew package manager
 if [[ $OSTYPE == "darwin"* ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
-
-# mise version manager
-if type mise &> /dev/null; then
-  eval "$(mise activate zsh)"
-else
-  echo "Mise is not installed; skipping!"
-fi
-
-
 
 # OSC 133 emission for jump to previous/next prompt
 typeset -gi _osc133_command_active=0
