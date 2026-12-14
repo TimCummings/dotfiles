@@ -42,6 +42,11 @@
         {
           home.homeDirectory = "/Users/timothycummings";
           home.username = "timothycummings";
+
+          xdg.configFile."rex" = {
+            recursive = true;
+            source = ./config/rex;
+          };
         }
       ];
       pkgs = nixpkgs.legacyPackages.aarch64-darwin;
