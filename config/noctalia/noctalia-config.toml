@@ -1,6 +1,6 @@
 [bar.default]
 center = [ "control-center", "clock", "privacy" ]
-end = [ "tray", "notes", "clipboard", "network", "volume", "notifications", "session" ]
+end = [ "tray", "notes", "screenshot", "clipboard", "network", "volume", "notifications", "session" ]
 margin_edge = 0
 margin_ends = 0
 radius = 0
@@ -180,6 +180,12 @@ title_scroll = "on_hover"
 
 [widget.bluetooth]
 enabled = true
+
+[widget.cat]
+audio_spectrum = true
+rave_mode = true
+tappy_mode = true
+type = "noctalia/bongocat:cat"
 
 [widget.clock]
 format = "{:%H:%M | %a, %d %B %Y}"

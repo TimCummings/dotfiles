@@ -29,6 +29,15 @@
         {
           home.homeDirectory = "/home/tjc";
           home.username = "tjc";
+
+          xdg.configFile."hypr" = {
+            source = ./config/hypr;
+            recursive = true;
+          };
+          xdg.configFile."noctalia" = {
+            source = ./config/noctalia;
+            recursive = true;
+          };
         }
       ];
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
