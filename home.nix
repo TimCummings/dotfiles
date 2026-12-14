@@ -11,22 +11,22 @@
   xdg.configFile."mise/config.toml".source = ./config/mise/config.toml;
   xdg.configFile."starship.toml".source = ./config/starship.toml;
 
-  home.packages = [
-    pkgs.actionlint
-    pkgs.direnv
-    pkgs.fd
-    (if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty)
-    pkgs.git
-    pkgs.jq
-    pkgs.k9s
-    pkgs.lazygit
-    pkgs.lua-language-server
-    pkgs.nnn
-    pkgs.ripgrep
-    pkgs.ruby-lsp
-    pkgs.shellcheck
-    pkgs.starship
-    pkgs.yamllint
+  home.packages = with pkgs; [
+    actionlint
+    direnv
+    fd
+    (if stdenv.isDarwin then ghostty-bin else ghostty)
+    git
+    jq
+    k9s
+    lazygit
+    lua-language-server
+    nnn
+    ripgrep
+    ruby-lsp
+    shellcheck
+    starship
+    yamllint
   ];
 
   home.sessionVariables = {
