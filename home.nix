@@ -7,6 +7,7 @@
     source = ./config/ghostty;
     recursive = true;
   };
+  xdg.configFile."git/config".source = ./config/git/config;
   xdg.configFile."mise/config.toml".source = ./config/mise/config.toml;
   xdg.configFile."starship.toml".source = ./config/starship.toml;
 
@@ -15,6 +16,7 @@
     pkgs.direnv
     pkgs.fd
     (if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty)
+    pkgs.git
     pkgs.jq
     pkgs.k9s
     pkgs.lazygit
