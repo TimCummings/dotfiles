@@ -8,6 +8,7 @@
     recursive = true;
   };
   xdg.configFile."git/config".source = ./config/git/config;
+  xdg.configFile."kitty".source = ./config/kitty;
   xdg.configFile."mise/config.toml".source = ./config/mise/config.toml;
   xdg.configFile."starship.toml".source = ./config/starship.toml;
 
@@ -19,6 +20,7 @@
     git
     jq
     k9s
+    kitty
     lazygit
     lua-language-server
     nnn
