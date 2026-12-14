@@ -43,6 +43,9 @@
           home.homeDirectory = "/Users/timothycummings";
           home.username = "timothycummings";
 
+          programs.aerospace.enable = true;
+
+          xdg.configFile."aerospace".source = ./config/aerospace;
           xdg.configFile."rex" = {
             recursive = true;
             source = ./config/rex;
