@@ -3,15 +3,6 @@
 {
   home.stateVersion = "26.05";
 
-  xdg.configFile."ghostty" = {
-    source = ./config/ghostty;
-    recursive = true;
-  };
-  xdg.configFile."git/config".source = ./config/git/config;
-  xdg.configFile."kitty".source = ./config/kitty;
-  xdg.configFile."mise/config.toml".source = ./config/mise/config.toml;
-  xdg.configFile."starship.toml".source = ./config/starship.toml;
-
   home.packages = with pkgs; [
     actionlint
     direnv
@@ -86,4 +77,13 @@
     initContent = builtins.readFile ./config/zsh/zshrc;
     shellAliases = (builtins.fromTOML (builtins.readFile ./.chezmoidata.toml)).abbreviations;
   };
+
+  xdg.configFile."ghostty" = {
+    source = ./config/ghostty;
+    recursive = true;
+  };
+  xdg.configFile."git/config".source = ./config/git/config;
+  xdg.configFile."kitty".source = ./config/kitty;
+  xdg.configFile."mise/config.toml".source = ./config/mise/config.toml;
+  xdg.configFile."starship.toml".source = ./config/starship.toml;
 }
