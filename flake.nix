@@ -30,6 +30,8 @@
           home.homeDirectory = "/home/tjc";
           home.username = "tjc";
 
+          systemd.user.sessionVariables.SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/ssh-agent.socket";
+
           xdg.configFile."hypr" = {
             source = ./config/hypr;
             recursive = true;
