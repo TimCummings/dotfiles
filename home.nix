@@ -27,15 +27,6 @@
     BUNDLE_USER_CONFIG = "${config.xdg.configHome}/bundle";
     BUNDLE_USER_PLUGIN = "${config.xdg.dataHome}/bundle";
     EDITOR = "nvim";
-    FZF_DEFAULT_COMMAND = "fd --color=always";
-    FZF_DEFAULT_OPTS =
-      let
-        data = builtins.fromTOML (builtins.readFile ./.chezmoidata.toml);
-      in
-        if pkgs.stdenv.isDarwin then
-        data.env.macos.FZF_DEFAULT_OPTS
-      else
-        data.env.linux.FZF_DEFAULT_OPTS;
     LANG = "en_US.UTF-8";
     LESSHISTFILE = "-";
     NNN_TRASH = "2";
@@ -45,7 +36,33 @@
 
   imports = [ ./neovim.nix ];
 
+  nix = {
+    package = pkgs.nix;
+    settings.experimental-features = [
+      "flakes"
+      "nix-command"
+    ];
+  };
+
   programs.fzf = {
+    defaultCommand = "fd --color=always";
+    defaultOptions =
+      let clipboard = if pkgs.stdenv.isDarwin then "pbcopy" else "wl-copy";
+      in [
+        "--ansi"
+        "--border"
+        "--color=bg+:#1e1c31"
+        "--header 'CTRL-D: Directories | CTRL-F: Files | CTRL-H: Hidden'"
+        "--height 40%"
+        "--info=inline"
+        "--layout=reverse"
+        "--no-separator"
+        "--prompt='All > '"
+        "--bind 'ctrl-d:change-prompt(Directories > )+reload(fd --color=always --type d)'"
+        "--bind 'ctrl-f:change-prompt(Files > )+reload(fd --color=always --type f)'"
+        "--bind 'ctrl-h:change-prompt(Hidden > )+reload(fd --color=always --hidden)'"
+        "--bind 'ctrl-y:execute-silent(echo {+} | ${clipboard})+abort'"
+      ];
     enable = true;
     enableZshIntegration = true;
   };
@@ -75,7 +92,30 @@
       path=("$HOME/.local/bin" $path)
     '';
     initContent = builtins.readFile ./config/zsh/zshrc;
-    shellAliases = (builtins.fromTOML (builtins.readFile ./.chezmoidata.toml)).abbreviations;
+    shellAliases = {
+      g = "git";
+      ga = "git add";
+      gb = "git branch";
+      gbc = "git branch | cat";
+      gbf = "git checkout $(git branch | fzf)";
+      gc = "git commit -v";
+      gco = "git checkout";
+      gcp = "git cherry-pick";
+      gd = "git diff";
+      gdc = "git diff --cached";
+      gf = "git fetch";
+      gfa = "git fetch --all";
+      gl = "git log";
+      gp = "git pull";
+      gr = "git rebase";
+      gri = "git rebase --interactive";
+      gsh = "git show";
+      gst = "git status";
+      gsw = "git switch";
+      gwt = "git worktree";
+      lg = "lazygit";
+      psf = "ps aux | fzf";
+    };
   };
 
   home.file.".claude" = {

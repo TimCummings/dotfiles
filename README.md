@@ -7,16 +7,24 @@ This repository is migrating from [chezmoi](https://www.chezmoi.io/) to
 [Home Manager](https://github.com/nix-community/home-manager). Home Manager
 currently manages packages and Neovim plugins. Chezmoi still manages dotfiles.
 
-## Repository location
+## Installation
 
-Clone this repository to `~/.config/home-manager`:
+Install Nix and Git. Clone this repository to `~/.config/home-manager`:
 
 ```bash
 git clone https://github.com/TimCummings/dotfiles.git ~/.config/home-manager
 ```
 
-Home Manager uses the `flake.nix` in that directory by default. After you install
-Nix and Home Manager, build and activate the configuration with:
+Activate the Home Manager configuration:
+
+```bash
+NIX_CONFIG='experimental-features = flakes nix-command' \
+nix run github:nix-community/home-manager/release-26.05 -- switch
+```
+
+## Applying Changes
+
+After the first activation, apply configuration changes with:
 
 ```bash
 home-manager switch
