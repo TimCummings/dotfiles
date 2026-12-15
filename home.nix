@@ -78,9 +78,21 @@
     shellAliases = (builtins.fromTOML (builtins.readFile ./.chezmoidata.toml)).abbreviations;
   };
 
-  xdg.configFile."ghostty" = {
-    source = ./config/ghostty;
+  home.file.".claude" = {
     recursive = true;
+    source = ./config/claude;
+  };
+  home.file.".claude/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/skills";
+  home.file.".codex/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/skills";
+  home.file.".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/personal.md";
+
+  xdg.configFile."agents" = {
+    recursive = true;
+    source = ./config/agents;
+  };
+  xdg.configFile."ghostty" = {
+    recursive = true;
+    source = ./config/ghostty;
   };
   xdg.configFile."git/config".source = ./config/git/config;
   xdg.configFile."kitty".source = ./config/kitty;
