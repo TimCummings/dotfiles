@@ -30,6 +30,8 @@
           home.homeDirectory = "/home/tjc";
           home.username = "tjc";
 
+          programs.ssh.settings."github.com".IdentityFile = "~/.ssh/id_rsa_personal";
+
           systemd.user.sessionVariables.SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/ssh-agent.socket";
 
           xdg.configFile."hypr" = {
@@ -55,6 +57,12 @@
           home.username = "timothycummings";
 
           programs.aerospace.enable = true;
+          programs.ssh.settings = {
+            "github.com" = {
+              IdentityFile = "~/.ssh/id_ed25519_work";
+              UseKeychain = true;
+            };
+          };
 
           xdg.configFile."aerospace".source = ./config/aerospace;
           xdg.configFile."rex" = {

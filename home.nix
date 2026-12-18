@@ -74,6 +74,29 @@
     enableZshIntegration = true;
   };
 
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+
+    settings = {
+      "github.com" = {
+        IdentitiesOnly = true;
+        User = "git";
+      };
+
+      "tjc" = {
+        HostName = "timothyjcummings.com";
+        IdentityFile = "~/.ssh/id_rsa";
+        User = "tjc";
+      };
+
+      "*" = {
+        AddKeysToAgent = "4h";
+        ServerAliveInterval = 120;
+      };
+    };
+  };
+
   programs.tmux = {
     enable = true;
     extraConfig = builtins.readFile ./config/tmux/tmux.conf;
