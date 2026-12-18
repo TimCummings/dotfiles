@@ -7,6 +7,8 @@
       flake = false;
     };
 
+    crit.url = "github:tomasz-tomczyk/crit/v0.25.1";
+
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager/release-26.05";

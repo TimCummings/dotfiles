@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 
 {
   home.stateVersion = "26.05";
@@ -9,6 +9,7 @@
     fd
     (if stdenv.isDarwin then ghostty-bin else ghostty)
     git
+    inputs.crit.packages.${pkgs.stdenv.hostPlatform.system}.default
     jq
     k9s
     kitty
@@ -153,6 +154,7 @@
     recursive = true;
     source = ./config/agents;
   };
+  xdg.configFile."crit/config.json".source = ./config/crit/config.json;
   xdg.configFile."ghostty" = {
     recursive = true;
     source = ./config/ghostty;
