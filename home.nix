@@ -149,6 +149,7 @@
   home.file.".claude/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/skills";
   home.file.".codex/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/skills";
   home.file.".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/personal.md";
+  home.file.".vimrc".source = ./config/vim/vimrc;
 
   xdg.configFile."agents" = {
     recursive = true;
