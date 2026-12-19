@@ -9,6 +9,11 @@ end, { desc = 'clear highlights, short-message, and notifications', silent = tru
 vim.keymap.set('n', 'n', 'nzz', { desc = 'center screen after search' })
 vim.keymap.set('n', 'N', 'Nzz', { desc = 'center screen after search' })
 
+-- Incremental selection
+vim.keymap.set('n', '<A-o>', 'van', { remap = true, desc = 'Select node' })
+vim.keymap.set('x', '<A-o>', 'an', { remap = true, desc = 'Expand selection' })
+vim.keymap.set('x', '<A-i>', 'in', { remap = true, desc = 'Shrink selection' })
+
 -- move lines easily
 vim.keymap.set('n', '<C-j>', '<esc>:m .+1<CR>==', { desc = 'move line down', silent = true })
 vim.keymap.set('n', '<C-k>', '<esc>:m .-2<CR>==', { desc = 'move line up', silent = true })
