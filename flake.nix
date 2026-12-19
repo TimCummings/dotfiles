@@ -3,7 +3,7 @@
 
   inputs = {
     buffer-manager-nvim = {
-      url = "github:j-morano/buffer_manager.nvim/a39ab3851a5487ac39cac4be43715b69349b8df7";
+      url = "github:j-morano/buffer_manager.nvim";
       flake = false;
     };
 
@@ -17,7 +17,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     nnn-nvim = {
-      url = "github:luukvbaal/nnn.nvim/efe690293eee87558f034a83ed96157e52639cdb";
+      url = "github:luukvbaal/nnn.nvim";
       flake = false;
     };
   };

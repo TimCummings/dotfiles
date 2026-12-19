@@ -5,13 +5,13 @@ let
     dependencies = [ pkgs.vimPlugins.plenary-nvim ];
     pname = "buffer-manager.nvim";
     src = inputs.buffer-manager-nvim;
-    version = "a39ab3851a5487ac39cac4be43715b69349b8df7";
+    version = inputs.buffer-manager-nvim.shortRev;
   };
 
   nnnNvim = pkgs.vimUtils.buildVimPlugin {
     pname = "nnn.nvim";
     src = inputs.nnn-nvim;
-    version = "efe690293eee87558f034a83ed96157e52639cdb";
+    version = inputs.nnn-nvim.shortRev;
   };
 in
 {
