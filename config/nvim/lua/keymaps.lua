@@ -6,8 +6,12 @@ vim.keymap.set('n', '<Esc>', function()
   pcall(function() require('notify').dismiss() end)
 end, { desc = 'clear highlights, short-message, and notifications', silent = true })
 
-vim.keymap.set('n', 'n', 'nzz', { desc = 'center screen after search' })
-vim.keymap.set('n', 'N', 'Nzz', { desc = 'center screen after search' })
+-- Avoid intermediate cursor movements that show up in terminal cursor trails.
+for _, key in ipairs({ 'n', 'N' }) do
+  vim.keymap.set('n', key, function()
+    vim.cmd('silent normal! ' .. vim.v.count1 .. key .. 'zz')
+  end, { desc = 'center screen after search' })
+end
 
 -- Incremental selection
 vim.keymap.set('n', '<A-o>', 'van', { remap = true, desc = 'Select node' })
