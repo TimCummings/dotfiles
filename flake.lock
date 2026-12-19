@@ -3,17 +3,16 @@
     "buffer-manager-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1760022556,
-        "narHash": "sha256-mYnuqTfJZXxoTt99b5rEB8HRKQ/El+cdoHsuSkZsnU4=",
+        "lastModified": 1793382280,
+        "narHash": "sha256-oWfFrm4lN0i7BzkOulRvIpFuL69sjs0rBwU4I32ZkeQ=",
         "owner": "j-morano",
         "repo": "buffer_manager.nvim",
-        "rev": "a39ab3851a5487ac39cac4be43715b69349b8df7",
+        "rev": "574ccf195a8e7627bc5b57f6c0c252844837fbee",
         "type": "github"
       },
       "original": {
         "owner": "j-morano",
         "repo": "buffer_manager.nvim",
-        "rev": "a39ab3851a5487ac39cac4be43715b69349b8df7",
         "type": "github"
       }
     },
@@ -73,6 +72,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-neovim": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1795258312,
@@ -102,7 +117,6 @@
       "original": {
         "owner": "luukvbaal",
         "repo": "nnn.nvim",
-        "rev": "efe690293eee87558f034a83ed96157e52639cdb",
         "type": "github"
       }
     },
@@ -112,6 +126,7 @@
         "crit": "crit",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-neovim": "nixpkgs-neovim",
         "nnn-nvim": "nnn-nvim"
       }
     }

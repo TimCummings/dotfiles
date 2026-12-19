@@ -1,28 +1,36 @@
 { inputs, pkgs, ... }:
 
 let
-  bufferManagerNvim = pkgs.vimUtils.buildVimPlugin {
-    dependencies = [ pkgs.vimPlugins.plenary-nvim ];
+  neovimPkgs = inputs.nixpkgs-neovim.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+
+  bufferManagerNvim = neovimPkgs.vimUtils.buildVimPlugin {
+    dependencies = [ neovimPkgs.vimPlugins.plenary-nvim ];
     pname = "buffer-manager.nvim";
     src = inputs.buffer-manager-nvim;
     version = inputs.buffer-manager-nvim.shortRev;
   };
 
-  nnnNvim = pkgs.vimUtils.buildVimPlugin {
+  nnnNvim = neovimPkgs.vimUtils.buildVimPlugin {
     pname = "nnn.nvim";
     src = inputs.nnn-nvim;
     version = inputs.nnn-nvim.shortRev;
   };
 in
 {
+  # overlay Neovim unstable
+  nixpkgs.overlays = [
+    (_final: _prev: { inherit (neovimPkgs) wrapNeovimUnstable; })
+  ];
+
   xdg.configFile."nvim/after".source = ./config/nvim/after;
   xdg.configFile."nvim/lua".source = ./config/nvim/lua;
 
   programs.neovim = {
     enable = true;
+    package = neovimPkgs.neovim-unwrapped;
     initLua = builtins.readFile ./config/nvim/init.lua;
 
-    plugins = with pkgs.vimPlugins; [
+    plugins = with neovimPkgs.vimPlugins; [
       bufferManagerNvim
       cmp-buffer
       cmp-nvim-lsp
