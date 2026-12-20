@@ -39,6 +39,9 @@
 
           targets.genericLinux.gpu.enable = true;
 
+          xdg.configFile."brave-flags.conf".text = ''
+            --enable-features=MiddleClickAutoscroll
+          '';
           xdg.configFile."hypr" = {
             source = ./config/hypr;
             recursive = true;
