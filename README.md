@@ -27,7 +27,7 @@ If Home Manager reports a file conflict, review the existing file. Move it aside
 chsh -s /usr/bin/zsh
 ```
 
-2. Provision SSH keys separately in `~/.ssh`. Ensure [correct permissions](https://superuser.com/questions/215504/permissions-on-private-key-in-ssh-folder)!
+2. Provision SSH keys separately in `~/.ssh`. Run `scripts/setup_ssh.sh` to ensure [correct permissions](https://superuser.com/questions/215504/permissions-on-private-key-in-ssh-folder)!
 
 
    | Item        | Sample              | Numeric       | Bitwise              |
