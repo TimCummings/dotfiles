@@ -37,6 +37,8 @@
 
           services.ssh-agent.enable = true;
 
+          targets.genericLinux.gpu.enable = true;
+
           xdg.configFile."hypr" = {
             source = ./config/hypr;
             recursive = true;
