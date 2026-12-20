@@ -35,7 +35,7 @@
 
           programs.ssh.settings."github.com".IdentityFile = "~/.ssh/id_rsa_personal";
 
-          systemd.user.sessionVariables.SSH_AUTH_SOCK = "\${XDG_RUNTIME_DIR}/ssh-agent.socket";
+          services.ssh-agent.enable = true;
 
           xdg.configFile."hypr" = {
             source = ./config/hypr;
